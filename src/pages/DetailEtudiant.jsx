@@ -5,10 +5,13 @@ import "./DetailEtudiant.css";
 
 function DetailEtudiant() {
   const { id } = useParams(); // l'id vient de l'URL : /etudiants/:id
-  const { etudiants } = useContext(StudentContext);
+  const { etudiants, loading, error } = useContext(StudentContext);
 
   // String() des deux côtés : fonctionne avec id numérique ou texte
   const etudiant = etudiants.find((e) => String(e.id) === String(id));
+
+  if (loading) return <p style={{ textAlign: "center" }}>Chargement...</p>;
+  if (error && !etudiant) return <p style={{ textAlign: "center", color: "red" }}>Erreur : {error}</p>;
 
   if (!etudiant) {
     return (

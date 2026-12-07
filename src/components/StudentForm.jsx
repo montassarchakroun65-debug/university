@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./StudentForm.css";
 
 function StudentForm({ onAjouterEtudiant }) {
+  // Un état par champ du formulaire (composants contrôlés)
   const [nom, setNom] = useState("");
   const [prenom, setPrenom] = useState("");
   const [email, setEmail] = useState("");
@@ -13,8 +14,10 @@ function StudentForm({ onAjouterEtudiant }) {
   const [image, setImage] = useState("");
 
   function handleSubmit(e) {
+    // empêche le rechargement de la page
     e.preventDefault();
 
+    // regroupe les informations saisies dans un objet
     const nouvelEtudiant = {
       nom: nom.trim(),
       prenom: prenom.trim(),
@@ -29,8 +32,10 @@ function StudentForm({ onAjouterEtudiant }) {
 
     console.log("Nouvel étudiant ajouté :", nouvelEtudiant);
 
+    // envoie l'étudiant au composant parent (App)
     onAjouterEtudiant(nouvelEtudiant);
 
+    // vide le formulaire (états + champ fichier)
     setNom("");
     setPrenom("");
     setEmail("");
@@ -165,9 +170,13 @@ function StudentForm({ onAjouterEtudiant }) {
           name="image"
           accept="image/*"
           onChange={(e) => {
-            const fichier = e.target.files[0]; 
+            const fichier = e.target.files[0]; // récupère l'image choisie
             if (fichier) {
-              setImage(URL.createObjectURL(fichier));
+              // convertit l'image en texte (base64) pour qu'elle soit
+              // enregistrée dans db.json et survive au rechargement
+              const lecteur = new FileReader();
+              lecteur.onload = () => setImage(lecteur.result);
+              lecteur.readAsDataURL(fichier);
             }
           }}
         />

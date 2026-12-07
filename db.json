@@ -1,0 +1,28 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "nom": "Chakroun",
+      "prenom": "Montassar",
+      "email": "montassarchakroun65@gmail.com",
+      "telephone": "+216 99 999 999",
+      "filiere": "GLSI",
+      "anneeEtude": "2ème année",
+      "groupe": "GLSI 2",
+      "ville": "Moknine",
+      "image": "https://i.pravatar.cc/150?img=12"
+    },
+    {
+      "id": 3,
+      "nom": "Khalfallah",
+      "prenom": "Mariem",
+      "email": "mariem.khalfallah@gmail.com",
+      "telephone": "+216 27 567 890",
+      "filiere": "LBC",
+      "anneeEtude": "2ème année",
+      "groupe": "LBC 2",
+      "ville": "",
+      "image": "https://i.pravatar.cc/150?img=32"
+    }
+  ]
+}

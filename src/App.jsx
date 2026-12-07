@@ -1,140 +1,34 @@
-import { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 import Header from "./components/Header.jsx";
 import Navbar from "./components/Navbar.jsx";
-import StudentCard from "./components/StudentCard.jsx";
-import StudentForm from "./components/StudentForm.jsx";
 import Footer from "./components/Footer.jsx";
 
-import saraImage from "./assets/Sara.jpg";
-import maremImage from "./assets/Marem.jpg";
-import montassarImage from "./assets/montassar.jpeg";
+import Home from "./pages/Home";
+import Etudiants from "./pages/Etudiants";
+import DetailEtudiant from "./pages/DetailEtudiant";
+import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
+import { StudentProvider } from "./context/StudentProvider";
 
 function App() {
-  const [etudiants, setEtudiants] = useState([
-    {
-      id: 1,
-      prenom: "Montassar",
-      nom: "Chakroun",
-      email: "montassarchakroun65@gmail.com",
-      telephone: "+216 99 999 999",
-      filiere: "Génie Logiciel et Systèmes d'Information",
-      anneeEtude: "2ème année",
-      groupe: "GLSI 2",
-      ville: "Moknine",
-      image: montassarImage,
-    },
-    {
-      id: 2,
-      prenom: "Sarra",
-      nom: "Trabelsi",
-      email: "sarra.trabelsi@gmail.com",
-      telephone: "+216 22 345 678",
-      filiere: "Licence Computer Science",
-      anneeEtude: "1ère année",
-      groupe: "LCS 1",
-      ville: "Sousse",
-      image: saraImage,
-    },
-    {
-      id: 3,
-      prenom: "Mariem",
-      nom: "Khalfallah",
-      email: "mariem.khalfallah@gmail.com",
-      telephone: "+216 27 567 890",
-      filiere: "Licence Business Computing",
-      anneeEtude: "2ème année",
-      groupe: "LBC 2",
-      image: maremImage,
-    },
-  ]);
-
-  const [recherche, setRecherche] = useState("");
-  const [afficherFormulaire, setAfficherFormulaire] = useState(false);
-
-  function ajouterEtudiant(nouvelEtudiant) {
-    const etudiantAvecId = {
-      ...nouvelEtudiant,
-      id: Date.now(), 
-    };
-
-    setEtudiants((anciensEtudiants) => [...anciensEtudiants, etudiantAvecId]);
-    setAfficherFormulaire(false); 
-  }
-
-  function supprimerEtudiant(id) {
-    setEtudiants(etudiants.filter((etudiant) => etudiant.id !== id));
-  }
-
-  function modifierEtudiant(id) {
-    const nouveauPrenom = prompt("Nouveau prénom :");
-
-    if (nouveauPrenom && nouveauPrenom.trim() !== "") {
-      setEtudiants(
-        etudiants.map((etudiant) => {
-          if (etudiant.id === id) {
-            return { ...etudiant, prenom: nouveauPrenom.trim() };
-          }
-          return etudiant;
-        })
-      );
-    }
-  }
-
-  const texte = recherche.toLowerCase();
-  const etudiantsFiltres = etudiants.filter(
-    (etudiant) =>
-      etudiant.nom.toLowerCase().includes(texte) ||
-      etudiant.prenom.toLowerCase().includes(texte) ||
-      etudiant.filiere.toLowerCase().includes(texte)
-  );
-
   return (
-    <div>
-      <Header />
-      <Navbar />
+    <StudentProvider>
+      <BrowserRouter>
+        <Header />
+        <Navbar />
 
-      <div className="container">
-        <div className="actions">
-          <input
-            type="text"
-            placeholder="Rechercher (nom, prénom, filière)..."
-            value={recherche}
-            onChange={(e) => setRecherche(e.target.value)}
-          />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/etudiants" element={<Etudiants />} />
+          <Route path="/etudiants/:id" element={<DetailEtudiant />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
 
-          <button onClick={() => setAfficherFormulaire(!afficherFormulaire)}>
-            {afficherFormulaire ? "Fermer le formulaire" : "+ Ajouter un étudiant"}
-          </button>
-        </div>
-
-        {afficherFormulaire && (
-          <StudentForm onAjouterEtudiant={ajouterEtudiant} />
-        )}
-
-        <div className="liste">
-          {etudiantsFiltres.map((etudiant) => (
-            <StudentCard
-              key={etudiant.id}
-              id={etudiant.id}
-              prenom={etudiant.prenom}
-              nom={etudiant.nom}
-              email={etudiant.email}
-              telephone={etudiant.telephone}
-              filiere={etudiant.filiere}
-              anneeEtude={etudiant.anneeEtude}
-              groupe={etudiant.groupe}
-              ville={etudiant.ville}
-              image={etudiant.image}
-              onSupprimer={supprimerEtudiant}
-              onModifier={modifierEtudiant}
-            />
-          ))}
-        </div>
-      </div>
-
-      <Footer />
-    </div>
+        <Footer />
+      </BrowserRouter>
+    </StudentProvider>
   );
 }
 

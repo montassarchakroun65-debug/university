@@ -1,8 +1,11 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function StudentCard(props) {
+  // état : au départ les coordonnées sont masquées
   const [coordonneesVisibles, setCoordonneesVisibles] = useState(false);
 
+  // valeur par défaut si la ville n'est pas fournie
   const ville = props.ville || "Non renseignée";
 
   function basculerCoordonnees() {
@@ -49,6 +52,10 @@ function StudentCard(props) {
             ? "Masquer les coordonnées"
             : "Afficher les coordonnées"}
         </button>
+
+        <Link to={"/etudiants/" + props.id}>
+          <button>Détails</button>
+        </Link>
 
         <a href={"mailto:" + props.email}>
           <button>Contacter</button>

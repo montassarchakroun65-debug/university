@@ -1,0 +1,9 @@
+.contact {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 30px;
+  text-align: center;
+  background: #f5f6f8;
+  color: #222;
+  border-radius: 10px;
+}
